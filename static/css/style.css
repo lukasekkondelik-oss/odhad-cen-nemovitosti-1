@@ -333,7 +333,9 @@ h1,h2,h3{font-weight:500}
 .sites li{margin-bottom:.5em}
 .sites span{display:block;font-size:.8rem;color:var(--c-footer-muted)}
 .site-footer a{display:inline-block;padding:.5em 0}
-.site-footer .chip,.site-footer .social-link,.site-footer .footer-logo{padding-top:0;padding-bottom:0}
+.site-footer .chip{display:inline-flex;align-items:center;min-height:44px;padding:.3em 1.1em}
+.site-footer .social-link{display:flex;padding:12px 16px}
+.site-footer .footer-logo{padding:0}
 .site-footer p{margin-bottom:.3em}
 .crumbs a{display:inline-block;padding:.65em 0}
 .linklike{min-height:44px}
