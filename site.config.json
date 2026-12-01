@@ -125,15 +125,20 @@
   },
   "stats": [
     {
+      "value": "16+",
+      "label": "let zkušeností"
+    },
+    {
       "value": "550+",
       "label": "prodaných nemovitostí"
     },
     {
-      "value": "16 let",
-      "label": "praxe makléřů v Karlovarském kraji"
+      "value": "900+",
+      "label": "realizovaných pronájmů"
     },
     {
-      "text": "Člen Realitní komory ČR"
+      "value": "1200+",
+      "label": "spokojených klientů"
     }
   ],
   "steps": [
