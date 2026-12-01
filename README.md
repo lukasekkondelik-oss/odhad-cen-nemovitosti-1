@@ -62,4 +62,4 @@ Pokud nastavíš `LEAD_WEBHOOK_URL` (Custom webhook v Make), je Make **hlavní c
 - Právní stránky jsou šablony → nechat zkontrolovat právníkem.
 - Obrázek pro sdílení je `static/assets/og-image.png` (1200×630).
 - Doplnit logo, favicon, fotky týmu, IČO, sídlo, e-maily.
-- Font Space Grotesk je hostovaný lokálně (static/assets/fonts), ne z Google CDN.
+- Písmo: serifové nadpisy a systémový text (bez stahování fontů, GDPR-friendly, rychlejší načtení).

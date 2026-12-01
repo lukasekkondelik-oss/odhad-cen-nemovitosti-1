@@ -15,27 +15,27 @@
     "logoLight": "/assets/logo-light.png"
   },
   "theme": {
-    "primary": "#182535",
-    "primaryDark": "#0f1a29",
-    "accent": "#ac9c7f",
-    "accentDark": "#8a7b5c",
+    "primary": "#0f1a2a",
+    "primaryDark": "#0a121e",
+    "accent": "#b39b72",
+    "accentDark": "#9a835c",
     "background": "#ffffff",
-    "surface": "#f5f6f8",
-    "text": "#182535",
-    "muted": "#5b6574",
-    "border": "#dde1e7",
+    "surface": "#f6f2ea",
+    "text": "#0f1a2a",
+    "muted": "#55606e",
+    "border": "#e4dccb",
     "onPrimary": "#ffffff",
-    "onAccent": "#182535",
+    "onAccent": "#0f1a2a",
     "radius": "2px",
-    "fontBody": "'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
-    "fontHeading": "'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+    "fontBody": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontHeading": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"Book Antiqua\", Georgia, serif",
     "fontStylesheet": "",
-    "accentText": "#7a6c4f",
-    "divider": "#334050",
-    "footerText": "#99a2ad",
-    "footerLink": "#a6b0b8",
-    "footerMuted": "#767f8c",
-    "footerLine": "#202c38"
+    "accentText": "#7a6a47",
+    "divider": "#2b3a4d",
+    "footerText": "#a3acb8",
+    "footerLink": "#b4bcc6",
+    "footerMuted": "#8a94a2",
+    "footerLine": "#1c2a3b"
   },
   "company": {
     "legalName": "ALFA ESTATE V&S Partners s.r.o.",
@@ -57,7 +57,7 @@
       "linkedin": ""
     },
     "openingHoursSchema": "Mo-Fr 09:00-17:00",
-    "summary": "Certifikovaná realitní kancelář v Karlových Varech. Člen Realitní komory ČR. Přes 16 let na realitním trhu Karlovarského kraje.",
+    "summary": "Certifikovaná realitní kancelář v Karlových Varech. Člen Realitní komory ČR. Makléři s 16 lety praxe na realitním trhu Karlovarského kraje.",
     "hours": [
       {
         "days": "Po–Pá",
@@ -83,11 +83,13 @@
         "phone": "+420 776 686 776"
       }
     ],
-    "founded": "2021-05-05"
+    "founded": "2021-05-05",
+    "rentalSite": "https://pronajemzapad.cz/",
+    "rentalLabel": "Pronájmy Západ"
   },
   "nav": [
     {
-      "label": "Odhad nemovitosti",
+      "label": "Odhad",
       "href": "/#formular"
     },
     {
@@ -95,11 +97,19 @@
       "href": "/#jak-to-funguje"
     },
     {
+      "label": "Služby",
+      "href": "/#sluzby"
+    },
+    {
+      "label": "Lokality",
+      "href": "/#lokality"
+    },
+    {
       "label": "O nás",
       "href": "/o-nas/"
     },
     {
-      "label": "Časté dotazy",
+      "label": "Dotazy",
       "href": "/#faq"
     },
     {
@@ -108,44 +118,39 @@
     }
   ],
   "hero": {
-    "title": "Kolik stojí vaše nemovitost? Zjistěte to zdarma a nezávazně",
-    "lead": "Odhad tržní ceny bytu, domu nebo pozemku od zkušených makléřů. Zpracujeme také odhady pro dědické řízení a vypracujeme znalecký posudek.",
-    "cta": "Chci odhad ceny"
+    "eyebrow": "Odhad nemovitostí · ALFA ESTATE, Karlovy Vary",
+    "title": "Za kolik se vaše nemovitost opravdu prodá?",
+    "lead": "Tržní odhad bytu, domu nebo pozemku. Zdarma a bez závazku. Pro dědictví a úřady zpracujeme odhad nebo znalecký posudek.",
+    "cta": "Zjistit cenu"
   },
   "stats": [
     {
-      "value": "16+",
-      "label": "let zkušeností",
-      "icon": "chart"
-    },
-    {
       "value": "550+",
-      "label": "prodaných nemovitostí",
-      "icon": "building"
+      "label": "prodaných nemovitostí"
     },
     {
-      "value": "900+",
-      "label": "realizovaných pronájmů",
-      "icon": "key"
+      "value": "16 let",
+      "label": "praxe makléřů v Karlovarském kraji"
     },
     {
-      "value": "1200+",
-      "label": "spokojených klientů",
-      "icon": "check"
+      "text": "Člen Realitní komory ČR"
     }
   ],
   "steps": [
     {
       "title": "Vyplníte formulář",
-      "text": "Zabere to pár minut. Stačí základní údaje o nemovitosti a kontakt na vás."
+      "meta": "3 minuty",
+      "text": "Adresa, typ nemovitosti a telefon stačí. Zbytek doptáme po telefonu."
     },
     {
-      "title": "Analyzujeme trh",
-      "text": "Makléř porovná vaši nemovitost s aktuálními nabídkami a skutečně realizovanými prodeji v lokalitě."
+      "title": "Makléř prověří trh",
+      "meta": "",
+      "text": "Podívá se na prodeje a aktuální nabídky ve vaší lokalitě a porovná je s vaší nemovitostí."
     },
     {
-      "title": "Ozveme se vám",
-      "text": "Zavoláme vám, předáme odhad ceny a probereme, jak nemovitost nejlépe prodat či jak s ní naložit."
+      "title": "Zavoláme vám",
+      "meta": "v pracovní dny, obvykle do 24 hodin",
+      "text": "Řekneme vám cenu, vysvětlíme, z čeho vychází, a domluvíme prohlídku, pokud je potřeba."
     }
   ],
   "services": [
@@ -171,7 +176,7 @@
     },
     {
       "title": "Znalecký posudek",
-      "text": "Znalecký posudek vypracujeme přímo my, pro soud, notáře a další úřední účely.",
+      "text": "Znalecký posudek pro soud, notáře, banky a další úřední účely. Placená služba.",
       "href": "/znalecky-posudek/"
     }
   ],
@@ -181,7 +186,7 @@
       "name": "Karlovarský kraj",
       "locative": "v Karlovarském kraji",
       "region": "Západní Čechy",
-      "intro": "Karlovarský kraj známe z praxe už přes 16 let. Ceny nemovitostí se výrazně liší mezi lázeňskými městy, průmyslovými centry i menšími obcemi, proto odhad vždy vychází z konkrétní lokality.",
+      "intro": "Naši makléři mají v Karlovarském kraji 16 let praxe. Ceny nemovitostí se výrazně liší mezi lázeňskými městy, průmyslovými centry i menšími obcemi, proto odhad vždy vychází z konkrétní lokality.",
       "areas": [
         "Karlovy Vary",
         "Cheb",
@@ -194,7 +199,8 @@
         "Nejdek",
         "Františkovy Lázně",
         "Jáchymov"
-      ]
+      ],
+      "tile": "Tady sídlíme. Odhady od lázeňských měst po Sokolovsko."
     },
     {
       "slug": "chomutov",
@@ -209,7 +215,8 @@
         "Klášterec nad Ohří",
         "Vejprty",
         "Údlice"
-      ]
+      ],
+      "tile": "Byty v centru měst i domy v podkrušnohorských obcích."
     },
     {
       "slug": "praha-stredocesky-kraj",
@@ -226,13 +233,14 @@
         "Mělník",
         "Příbram",
         "Říčany"
-      ]
+      ],
+      "tile": "Byty, domy a pozemky v Praze a okolí."
     }
   ],
   "team": {
     "eyebrow": "Lidé za značkou",
     "title": "Náš tým",
-    "intro": "Dva odborníci, jeden cíl — výsledek, který předčí vaše očekávání.",
+    "intro": "Odhad s vámi probere jeden ze dvou makléřů.",
     "members": [
       {
         "name": "Soňa Petříková",
@@ -297,81 +305,97 @@
     ]
   },
   "about": {
-    "eyebrow": "O naší kanceláři",
-    "titleLead": "Reality s",
-    "titleAccent": "osobním přístupem",
-    "quote": "Reality nejsou jen obchod. Jsou to životní příběhy, nové začátky a zásadní rozhodnutí.",
+    "eyebrow": "O kanceláři",
+    "titleLead": "Kdo s vámi",
+    "titleAccent": "odhad probere",
+    "quote": "",
     "paragraphs": [
-      "Jsme certifikovaná realitní kancelář, členové Realitní komory České republiky, s více než šestnáctiletou praxí v oboru. Za tuto dobu jsme si vybudovali styl práce založený na důvěře, osobním přístupu a precizním vedení každého obchodu — od prvního kontaktu až po úspěšné předání nemovitosti."
+      "Odhady nemovitostí dělá ALFA ESTATE V&S Partners, realitní kancelář z Karlových Varů. Zavolá vám Soňa nebo Vít a podle potřeby přijedou nemovitost osobně prohlédnout.",
+      "Jsme členy Realitní komory ČR. Při prodeji zajišťujeme i právní servis včetně advokátní úschovy."
     ],
-    "checks": [
-      "Certifikovaná kancelář, člen Realitní komory ČR",
-      "Individuální strategie a plný servis od A do Z",
-      "Právní servis včetně advokátní úschovy",
-      "Výstavba rodinných domů na klíč"
-    ],
+    "checks": [],
+    "signature": "Soňa Petříková · Vít Čirik",
     "photo": "/assets/team/kancelar.jpg",
     "photoAlt": "Soňa Petříková a Vít Čirik, ALFA ESTATE V&S Partners",
     "badge": {
-      "value": "16+",
-      "label": "let zkušeností"
+      "value": "16 let",
+      "label": "praxe makléřů"
     },
-    "cta": "Kontaktujte nás"
+    "cta": "Kontakt"
   },
   "faq": [
     {
       "q": "Je odhad ceny nemovitosti opravdu zdarma?",
-      "a": "Tržní odhad ceny nemovitosti je zdarma a nezávazný. Nic vás nezavazuje k tomu, abyste s námi nemovitost prodávali. Odhad pro dědické řízení a znalecký posudek jsou placené služby, cenu vám sdělíme předem, před zahájením práce."
+      "a": "Tržní odhad ceny nemovitosti je zdarma a nezávazný. Nic vás nezavazuje k tomu, abyste s námi nemovitost prodávali. Odhad pro dědické řízení a znalecký posudek jsou placené služby, cenu vám sdělíme předem, před zahájením práce.",
+      "id": "free"
+    },
+    {
+      "id": "nutnost-prodeje",
+      "q": "Musím s vámi nemovitost prodávat?",
+      "a": "Ne. Tržní odhad vás k ničemu nezavazuje."
     },
     {
       "q": "Jak přesný je odhad ceny?",
-      "a": "Vycházíme z aktuálních nabídek, skutečně dosažených cen v okolí a vašich informací o stavu nemovitosti. Přesnost závisí na kvalitě podkladů, proto při osobní schůzce rádi nemovitost prohlédneme."
+      "a": "Vycházíme z aktuálních nabídek, skutečně dosažených cen v okolí a vašich informací o stavu nemovitosti. Přesnost závisí na kvalitě podkladů, proto při osobní schůzce rádi nemovitost prohlédneme.",
+      "id": "accuracy"
+    },
+    {
+      "id": "podklady",
+      "q": "Jaké podklady mám připravit?",
+      "a": "Stačí adresa a typ nemovitosti. K dědickému řízení se hodí výpis z katastru, informace o stavu a zástavách a spisová značka."
     },
     {
       "q": "Jaký je rozdíl mezi tržním odhadem a znaleckým posudkem?",
-      "a": "Tržní odhad určuje cenu, za kterou lze nemovitost realisticky prodat (obvyklou cenu). Znalecký posudek vypracovává znalec zapsaný v seznamu znalců. Je to formální dokument se znaleckou doložkou, který se používá tam, kde je potřeba úřední ocenění, například u soudu. Tržní odhad posudek nenahrazuje. Pomůžeme vám vybrat správný druh a znalecký posudek vám vypracujeme přímo my."
+      "a": "Tržní odhad určuje cenu, za kterou lze nemovitost realisticky prodat (obvyklou cenu). Znalecký posudek vypracovává znalec zapsaný v seznamu znalců. Je to formální dokument se znaleckou doložkou, který se používá tam, kde je potřeba úřední ocenění, například u soudu. Tržní odhad posudek nenahrazuje. Pomůžeme vám vybrat správný druh a znalecký posudek vám vypracujeme přímo my.",
+      "id": "estimate-vs-posudek"
     },
     {
       "q": "Zpracováváte odhady pro dědické řízení?",
-      "a": "Ano. V dědickém řízení se určuje obvyklá cena nemovitosti a notář jako soudní komisař ji potřebuje znát. Zpracujeme odhad obvyklé ceny (je to placená služba, cenu sdělíme předem) a podle situace vám poradíme, zda stačí, nebo je lepší znalecký posudek. Doporučujeme předem ověřit u notáře, jaký podklad vyžaduje."
+      "a": "Ano. V dědickém řízení se určuje obvyklá cena nemovitosti a notář jako soudní komisař ji potřebuje znát. Zpracujeme odhad obvyklé ceny (je to placená služba, cenu sdělíme předem) a podle situace vám poradíme, zda stačí, nebo je lepší znalecký posudek. Doporučujeme předem ověřit u notáře, jaký podklad vyžaduje.",
+      "id": "dedictvi"
     },
     {
       "q": "Je pro dědické řízení povinný znalecký posudek?",
-      "a": "Ne vždy. Zákon pro dědické řízení znalecký posudek automaticky nevyžaduje, vyžaduje určení obvyklé ceny, a v řadě případů proto postačí odhad. Konkrétní požadavek určuje notář. Posudek se vyplatí, pokud ho požaduje notář nebo soud, nebo když se dědicové o hodnotě nemovitosti neshodnou."
+      "a": "Ne vždy. Zákon pro dědické řízení znalecký posudek automaticky nevyžaduje, vyžaduje určení obvyklé ceny, a v řadě případů proto postačí odhad. Konkrétní požadavek určuje notář. Posudek se vyplatí, pokud ho požaduje notář nebo soud, nebo když se dědicové o hodnotě nemovitosti neshodnou.",
+      "id": "dedictvi-posudek"
     },
     {
       "q": "Kdy potřebuji znalecký posudek?",
-      "a": "Když ho vyžaduje soud, notář, banka nebo jiný úřad. Typicky jde o soudní spory a vypořádání majetku, exekuce, insolvenci a dražby nebo o spor mezi dědici o hodnotu nemovitosti. Banky se liší, některé posudek akceptují, jiné chtějí odhad od vlastního odhadce, proto se předem zeptejte. Pro prodej nebo vlastní rozhodování obvykle stačí tržní odhad."
+      "a": "Když ho vyžaduje soud, notář, banka nebo jiný úřad. Typicky jde o soudní spory a vypořádání majetku, exekuce, insolvenci a dražby nebo o spor mezi dědici o hodnotu nemovitosti. Banky se liší, některé posudek akceptují, jiné chtějí odhad od vlastního odhadce, proto se předem zeptejte. Pro prodej nebo vlastní rozhodování obvykle stačí tržní odhad.",
+      "id": "kdy-posudek"
     },
     {
       "q": "Jak dlouho trvá, než se mi makléř ozve?",
-      "a": "Zpravidla do 24 hodin v pracovní dny. Makléř vám zavolá a odhad s vámi probere."
+      "a": "Makléř se ozve do 24 hodin v pracovní dny. Spěcháte? Zavolejte na 603 382 392.",
+      "id": "kontakt-24h"
     },
     {
       "q": "Co se děje s mými osobními údaji?",
-      "a": "Údaje použijeme pouze k vypracování odhadu a ke kontaktování vás. Podrobnosti najdete v zásadách ochrany osobních údajů."
+      "a": "Údaje použijeme pouze k vypracování odhadu a ke kontaktování vás. Podrobnosti najdete v zásadách ochrany osobních údajů.",
+      "id": "osobni-udaje"
     }
   ],
   "form": {
     "title": "Zjistěte cenu své nemovitosti",
-    "intro": "Vyplňte údaje o nemovitosti a vyberte, co potřebujete – tržní odhad, odhad pro dědické řízení nebo znalecký posudek. Makléř se vám ozve.",
+    "intro": "Vyberte, co potřebujete. Zbytek doptáme po telefonu.",
     "submit": "Odeslat poptávku",
     "sending": "Odesílám…",
-    "success": "Vaši poptávku jsme přijali a budeme vás co nejdříve kontaktovat.",
+    "success": "Ozveme se v pracovní dny, obvykle do 24 hodin. Spěcháte? Zavolejte 603 382 392.",
     "error": "Odeslání se nepodařilo. Zkuste to prosím znovu, nebo nám zavolejte.",
     "consent": "Souhlasím se zpracováním osobních údajů za účelem vypracování odhadu či posudku a kontaktování makléřem, v rozsahu uvedeném v [zásadách ochrany osobních údajů](/ochrana-osobnich-udaju/).",
     "fields": [
       {
         "name": "serviceType",
         "label": "Co potřebujete",
-        "type": "select",
+        "type": "chips",
         "required": true,
         "width": "full",
         "options": [
           "Tržní odhad ceny nemovitosti",
           "Odhad pro dědické řízení",
           "Znalecký posudek"
-        ]
+        ],
+        "step": 1
       },
       {
         "name": "propertyType",
@@ -383,14 +407,41 @@
           "Rodinný dům",
           "Pozemek",
           "Jiné"
-        ]
+        ],
+        "step": 1
       },
       {
         "name": "address",
         "label": "Adresa / lokalita",
         "type": "text",
         "required": true,
-        "placeholder": "Ulice, město"
+        "placeholder": "Ulice, město",
+        "step": 1,
+        "autocomplete": "street-address"
+      },
+      {
+        "name": "name",
+        "label": "Jméno a příjmení",
+        "type": "text",
+        "required": true,
+        "autocomplete": "name",
+        "step": 1
+      },
+      {
+        "name": "phone",
+        "label": "Telefon",
+        "type": "tel",
+        "required": true,
+        "autocomplete": "tel",
+        "step": 1,
+        "inputmode": "tel"
+      },
+      {
+        "name": "email",
+        "label": "E-mail",
+        "type": "email",
+        "autocomplete": "email",
+        "step": 2
       },
       {
         "name": "disposition",
@@ -407,13 +458,20 @@
           "4+1",
           "5+ a větší",
           "Neuvedeno"
-        ]
+        ],
+        "step": 2,
+        "showWhen": {
+          "propertyType": [
+            "Byt"
+          ]
+        }
       },
       {
         "name": "area",
         "label": "Užitná plocha (m²)",
         "type": "number",
-        "placeholder": "např. 65"
+        "placeholder": "např. 65",
+        "step": 2
       },
       {
         "name": "condition",
@@ -425,7 +483,14 @@
           "Dobrý",
           "Před rekonstrukcí",
           "Špatný"
-        ]
+        ],
+        "step": 2,
+        "showWhen": {
+          "propertyType": [
+            "Byt",
+            "Rodinný dům"
+          ]
+        }
       },
       {
         "name": "reason",
@@ -435,40 +500,77 @@
           "Chci prodat",
           "Zvažuji prodej",
           "Jen mě zajímá cena",
+          "Chci nemovitost pronajmout",
           "Jiné"
+        ],
+        "step": 2,
+        "hideForService": [
+          "Odhad pro dědické řízení"
         ]
+      },
+      {
+        "name": "fileNumber",
+        "label": "Spisová značka řízení",
+        "type": "text",
+        "step": 2,
+        "onlyService": [
+          "Odhad pro dědické řízení"
+        ],
+        "placeholder": "pokud už řízení běží"
+      },
+      {
+        "name": "notary",
+        "label": "Kontakt na notáře",
+        "type": "text",
+        "step": 2,
+        "onlyService": [
+          "Odhad pro dědické řízení"
+        ],
+        "placeholder": "jméno, telefon nebo e-mail"
       },
       {
         "name": "note",
         "label": "Poznámka",
         "type": "textarea",
         "width": "full",
-        "placeholder": "Cokoli dalšího, co nám pomůže"
-      },
-      {
-        "name": "name",
-        "label": "Jméno a příjmení",
-        "type": "text",
-        "required": true,
-        "autocomplete": "name"
-      },
-      {
-        "name": "phone",
-        "label": "Telefon",
-        "type": "tel",
-        "required": true,
-        "autocomplete": "tel"
-      },
-      {
-        "name": "email",
-        "label": "E-mail",
-        "type": "email",
-        "required": true,
-        "autocomplete": "email"
+        "placeholder": "Cokoli dalšího, co nám pomůže",
+        "step": 2
       }
     ],
     "confirmClient": false,
-    "successTitle": "Děkujeme, poptávku máme"
+    "successTitle": "Děkujeme",
+    "next": "Pokračovat →",
+    "submitBasic": "Odeslat jen tyto údaje",
+    "skip": "Odeslat bez doplnění",
+    "step1": "Krok 1 ze 2 · Základní údaje",
+    "step2": "Krok 2 ze 2 · Doplnění (nepovinné)",
+    "back": "← Zpět",
+    "callNote": "Makléř vám zavolá v pracovní dny, obvykle do 24 hodin. Spěcháte?",
+    "rent": {
+      "text": "Pronájem řeší náš druhý web. Nabídku vložíte zdarma na",
+      "label": "pronajemzapad.cz",
+      "href": "https://pronajemzapad.cz/"
+    },
+    "chips": [
+      {
+        "value": "Tržní odhad ceny nemovitosti",
+        "label": "Chci znát cenu",
+        "note": "zdarma",
+        "key": "odhad"
+      },
+      {
+        "value": "Odhad pro dědické řízení",
+        "label": "Dědické řízení",
+        "note": "placená služba",
+        "key": "dedictvi"
+      },
+      {
+        "value": "Znalecký posudek",
+        "label": "Znalecký posudek",
+        "note": "placená služba",
+        "key": "posudek"
+      }
+    ]
   },
   "analytics": {
     "_info": "Měřicí kód se načte JEN po souhlasu s cookies. Vyplň např. Google Analytics ID (G-XXXXXXX), jinak nic nenačítá.",
@@ -480,5 +582,64 @@
     "bing": "A348DD9360E9A39A598282757C2BF554",
     "seznam": ""
   },
-  "indexNow": true
+  "indexNow": true,
+  "stepsHome": {
+    "title": "Jak to probíhá",
+    "intro": "Tři kroky. Většinu práce dělá makléř."
+  },
+  "servicesHome": {
+    "title": "Co pro vás oceníme",
+    "free": {
+      "label": "Zdarma",
+      "title": "Tržní odhad",
+      "text": "Za kolik lze byt, dům nebo pozemek reálně prodat. Podle lokality, dispozice, stavu a poptávky ve vašem okolí.",
+      "links": [
+        {
+          "label": "Byt",
+          "href": "/odhad-ceny-bytu/"
+        },
+        {
+          "label": "Dům",
+          "href": "/odhad-ceny-domu/"
+        },
+        {
+          "label": "Pozemek",
+          "href": "/odhad-ceny-pozemku/"
+        }
+      ],
+      "cta": {
+        "label": "Chci znát cenu",
+        "href": "/?typ=odhad#formular"
+      }
+    },
+    "paid": [
+      {
+        "label": "Placená služba",
+        "title": "Odhad pro dědické řízení",
+        "text": "Obvyklá cena zděděné nemovitosti pro notáře a vypořádání mezi dědici. Cenu řekneme předem.",
+        "link": {
+          "label": "Jak to funguje →",
+          "href": "/dedicky-odhad-nemovitosti/"
+        }
+      },
+      {
+        "label": "Placená služba",
+        "title": "Znalecký posudek",
+        "text": "Pro soud, notáře, banky a úřady. Cenu řekneme předem.",
+        "link": {
+          "label": "Kdy ho potřebujete →",
+          "href": "/znalecky-posudek/"
+        }
+      }
+    ]
+  },
+  "priceFactors": {
+    "title": "Z čeho cena vychází",
+    "left": "Lokalita a okolí. Dispozice a plocha. Stav a vybavení.",
+    "right": "U bytu patro, balkon, sklep a typ vlastnictví. U domu pozemek a technický stav. U pozemku územní plán a sítě."
+  },
+  "locationsHome": {
+    "title": "Kde odhad děláme",
+    "intro": "Odhad děláme v Karlovarském kraji, v okolí Chomutova a v Praze a Středočeském kraji."
+  }
 }

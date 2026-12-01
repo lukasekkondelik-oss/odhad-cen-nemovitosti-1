@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -65,10 +66,11 @@ function aboutIntro(h) {
   return `<section class="section about-intro"><div class="container profile-grid">
   <div class="photo-frame"><img src="${esc(a.photo)}" alt="${esc(a.photoAlt)}"${imgDims(a.photo)} loading="lazy">${a.badge ? `<div class="badge"><strong>${esc(a.badge.value)}</strong><span>${esc(a.badge.label)}</span></div>` : ''}</div>
   <div class="profile-text"><p class="eyebrow">${esc(a.eyebrow)}</p><${h}>${esc(a.titleLead)} <em>${esc(a.titleAccent)}</em></${h}><div class="rule"></div>
-  <blockquote class="quote">„${esc(a.quote)}“</blockquote>
+  ${a.quote ? `<blockquote class="quote">„${esc(a.quote)}“</blockquote>` : ''}
   ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
-  <ul class="checks">${a.checks.map((x) => `<li><span class="tick">${svg('tick', 2.5, 15)}</span>${esc(x)}</li>`).join('')}</ul>
-  <p class="btn-row"><a class="btn btn-accent" href="/kontakt/">${esc(a.cta)}</a> <a class="btn btn-outline" href="${esc(cfg.company.mainSite)}" rel="noopener" target="_blank">${esc(cfg.company.mainSiteLabel)} ↗</a></p></div></div></section>`;
+  ${a.checks && a.checks.length ? `<ul class="checks">${a.checks.map((x) => `<li><span class="tick">${svg('tick', 2.5, 15)}</span>${esc(x)}</li>`).join('')}</ul>` : ''}
+  <p class="signature">${esc(a.signature)}</p>
+  <p class="btn-row"><a class="btn btn-accent" href="/kontakt/">${esc(a.cta)}</a></p></div></div></section>`;
 }
 
 // ---------- helpery vkládané do šablon ({{@nazev}}) ----------
@@ -140,23 +142,61 @@ const helpers = {
   hours: () =>
     `<ul class="hours">${cfg.company.hours.map((h) => `<li><strong>${esc(h.days)}</strong> <span>${esc(h.time)}</span></li>`).join('')}</ul>`,
 
+  logoHead: () =>
+    cfg.brand.logoLight
+      ? `<img src="${esc(cfg.brand.logoLight)}" alt="${esc(cfg.brand.logoAlt)}" width="158" height="58">`
+      : `<span class="wordmark">${esc(cfg.brand.name)}</span>`,
+
   logoLight: () =>
     cfg.brand.logoLight
       ? `<img src="${esc(cfg.brand.logoLight)}" alt="${esc(cfg.brand.logoAlt)}" width="170" height="63" loading="lazy">`
       : `<span class="wordmark">${esc(cfg.brand.name)}</span><span class="brand-sub">${esc(cfg.brand.sub)}</span>`,
 
   stats: () =>
-    cfg.stats.map((s) => `<div class="stat">${icon(s.icon)}<strong>${esc(s.value)}</strong><span class="lbl">${esc(s.label)}</span></div>`).join(''),
-
-  steps: () =>
-    cfg.steps
-      .map((s, i) => `<li class="step"><span class="step-num">${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`)
+    cfg.stats
+      .map((x) =>
+        x.value
+          ? `<div class="stat"><strong>${esc(x.value)}</strong><span class="lbl">${esc(x.label)}</span></div>`
+          : `<div class="stat stat-text"><span>${esc(x.text)}</span></div>`
+      )
       .join(''),
 
-  services: () =>
-    cfg.services
-      .map((s) => `<a class="card" href="${esc(s.href)}"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="more">Zjistit více →</span></a>`)
-      .join(''),
+  timeline: () =>
+    `<ol class="timeline">${cfg.steps
+      .map(
+        (x) =>
+          `<li><h3>${esc(x.title)}</h3>${x.meta ? `<p class="tl-meta">${esc(x.meta)}</p>` : ''}<p>${esc(x.text)}</p></li>`
+      )
+      .join('')}</ol>`,
+
+  services: () => {
+    const h = cfg.servicesHome;
+    const f = h.free;
+    const paid = h.paid
+      .map(
+        (x) =>
+          `<article class="svc svc-paid"><span class="svc-tag svc-tag-paid">${esc(x.label)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><a class="svc-link" href="${esc(x.link.href)}">${esc(x.link.label)}</a></article>`
+      )
+      .join('');
+    return `<div class="svc-grid"><article class="svc svc-free"><span class="svc-tag">${esc(f.label)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>
+<p class="svc-links">${f.links.map((l) => `<a class="chip" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</p>
+<a class="btn btn-accent" href="${esc(f.cta.href)}">${esc(f.cta.label)}</a></article>${paid}</div>`;
+  },
+
+  priceFactors: () => {
+    const x = cfg.priceFactors;
+    return `<h2>${esc(x.title)}</h2><div class="factors"><p>${esc(x.left)}</p><p>${esc(x.right)}</p></div>`;
+  },
+
+  locationTiles: () => {
+    const x = cfg.locationsHome;
+    return `<h2>${esc(x.title)}</h2><p class="section-lead">${esc(x.intro)}</p><div class="loc-tiles">${cfg.locations
+      .map(
+        (l, i) =>
+          `<a class="loc-tile${i === 0 ? ' loc-big' : ''}" href="/odhad-nemovitosti-${esc(l.slug)}/"><span class="loc-name">${esc(l.name)}</span><span class="loc-text">${esc(l.tile)}</span><span class="loc-more">Odhad nemovitosti ${esc(l.locative)} →</span></a>`
+      )
+      .join('')}</div>`;
+  },
 
   values: () =>
     cfg.about.values.map((v) => `<div class="card"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>`).join(''),
@@ -200,35 +240,77 @@ const helpers = {
       })
       .join(''),
 
-  faq: () =>
-    cfg.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(''),
+  faq: () => {
+    const items = faqFor(currentPage);
+    return (
+      items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('') +
+      (currentPage && (currentPage.faqIds || currentPage.faqExtra) ? '<p class="faq-all"><a href="/#faq">Všechny časté dotazy →</a></p>' : '')
+    );
+  },
 
   form: () => {
     const f = cfg.form;
+    const pre = (currentPage && currentPage.preselect) || {};
+    const wrapAttrs = (x) =>
+      [
+        x.showWhen && ` data-show-when='${esc(JSON.stringify(x.showWhen))}'`,
+        x.onlyService && ` data-only-service='${esc(JSON.stringify(x.onlyService))}'`,
+        x.hideForService && ` data-hide-service='${esc(JSON.stringify(x.hideForService))}'`
+      ].filter(Boolean).join('');
     const field = (x) => {
       const id = `f-${x.name}`;
-      const req = x.required ? ' required' : '';
+      const req = x.required ? ' required aria-required="true"' : '';
       const ac = x.autocomplete ? ` autocomplete="${esc(x.autocomplete)}"` : '';
       const ph = x.placeholder ? ` placeholder="${esc(x.placeholder)}"` : '';
+      const desc = ` aria-describedby="e-${x.name}"`;
       let input;
       if (x.type === 'select') {
-        input = `<select id="${id}" name="${esc(x.name)}"${req}><option value="">Vyberte…</option>${x.options
-          .map((o) => `<option${currentPage && currentPage.preselect && currentPage.preselect[x.name] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+        input = `<select id="${id}" name="${esc(x.name)}"${req}${desc}><option value="">Vyberte…</option>${x.options
+          .map((o) => `<option${pre[x.name] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
       } else if (x.type === 'textarea') {
-        input = `<textarea id="${id}" name="${esc(x.name)}" rows="3"${ph}></textarea>`;
+        input = `<textarea id="${id}" name="${esc(x.name)}" rows="3"${ph}${desc}></textarea>`;
       } else {
-        const extra = x.type === 'number' ? ' min="0" step="any" inputmode="decimal"' : '';
-        input = `<input id="${id}" name="${esc(x.name)}" type="${esc(x.type)}"${req}${ac}${ph}${extra}>`;
+        const extra = x.type === 'number' ? ' min="0" step="any" inputmode="numeric"' : x.inputmode ? ` inputmode="${esc(x.inputmode)}"` : '';
+        input = `<input id="${id}" name="${esc(x.name)}" type="${esc(x.type)}"${req}${ac}${ph}${extra}${desc}>`;
       }
-      return `<div class="field${x.width === 'full' ? ' full' : ''}"><label for="${id}">${esc(x.label)}${x.required ? ' <span aria-hidden="true">*</span>' : ''}</label>${input}</div>`;
+      const rent = x.name === 'reason' && f.rent
+        ? `<p class="rent-note" id="rent-note" hidden>${esc(f.rent.text)} <a href="${esc(f.rent.href)}" rel="noopener" target="_blank">${esc(f.rent.label)}</a>.</p>`
+        : '';
+      return `<div class="field${x.width === 'full' ? ' full' : ''}"${wrapAttrs(x)}><label for="${id}">${esc(x.label)}${x.required ? ' <span aria-hidden="true">*</span>' : ''}</label>${input}<span class="err" id="e-${x.name}" hidden></span>${rent}</div>`;
     };
+    const chips = (x) =>
+      `<fieldset class="pick-set field full"><legend>${esc(x.label)} <span aria-hidden="true">*</span></legend><div class="pick">${f.chips
+        .map((c, i) => {
+          const on = pre.serviceType ? pre.serviceType === c.value : i === 0;
+          return `<label class="pick-opt"><input type="radio" name="serviceType" value="${esc(c.value)}" data-key="${esc(c.key)}"${on ? ' checked' : ''}><span class="pick-box"><strong>${esc(c.label)}</strong><small>${esc(c.note)}</small></span></label>`;
+        })
+        .join('')}</div></fieldset>`;
+    const s1 = f.fields.filter((x) => x.step === 1);
+    const s2 = f.fields.filter((x) => x.step === 2);
+    const phone = cfg.company.contacts[0].phone;
+    const phoneShort = phone.replace(/^\+420\s*/, '');
     return `<form id="lead-form" class="lead-form" novalidate data-sending="${esc(f.sending)}" data-submit="${esc(f.submit)}" data-success-title="${esc(f.successTitle)}" data-success="${esc(f.success)}" data-error="${esc(f.error)}">
-  <div class="grid">${f.fields.map(field).join('')}</div>
-  <div class="hp" aria-hidden="true"><label>Nevyplňovat <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="step" data-step="1">
+    <p class="step-label">${esc(f.step1)}</p>
+    <div class="grid">${s1.map((x) => (x.type === 'chips' ? chips(x) : field(x))).join('')}</div>
+    <label class="consent"><input type="checkbox" name="consent" required aria-required="true" aria-describedby="e-consent"> <span>${mdLinks(f.consent)}</span></label>
+    <span class="err" id="e-consent" hidden></span>
+    <button class="btn btn-accent" type="button" data-next>${esc(f.next)}</button>
+    <button class="linklike basic-send" type="button" data-send-basic>${esc(f.submitBasic)}</button>
+  </div>
+  <div class="step" data-step="2" hidden>
+    <p class="step-label">${esc(f.step2)}</p>
+    <div class="grid">${s2.map(field).join('')}</div>
+    <div class="btn-stack">
+      <button class="btn btn-accent" type="submit">${esc(f.submit)}</button>
+      <button class="btn btn-outline" type="button" data-skip>${esc(f.skip)}</button>
+    </div>
+    <button class="linklike basic-send" type="button" data-back>${esc(f.back)}</button>
+  </div>
+  <div class="hp" aria-hidden="true"><label aria-hidden="true">Nevyplňovat <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></label></div>
   <input type="hidden" name="ts" value="">
-  <label class="consent"><input type="checkbox" name="consent" required> <span>${mdLinks(f.consent)}</span></label>
-  <button class="btn btn-accent" type="submit">${esc(f.submit)}</button>
   <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="call-note">${esc(f.callNote)} <a href="tel:${esc(phone.replace(/\s/g, ''))}">${esc(phoneShort)}</a>.</p>
 </form>`;
   },
 
@@ -251,6 +333,12 @@ const helpers = {
       ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(cfg.theme.fontStylesheet)}">`
       : ''
 };
+
+// Otázky pro danou stránku: hlavní stránka všechny, podstránky vlastní výběr (faqIds) a vlastní otázky (faqExtra)
+function faqFor(page) {
+  if (!page || !page.faqIds) return cfg.faq;
+  return [...(page.faqExtra || []), ...page.faqIds.map((id) => cfg.faq.find((f) => f.id === id)).filter(Boolean)];
+}
 
 // ---------- JSON-LD ----------
 function jsonLd(page, loc) {
@@ -297,7 +385,7 @@ function jsonLd(page, loc) {
   if (page.faq) {
     graph.push({
       '@type': 'FAQPage',
-      mainEntity: cfg.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+      mainEntity: faqFor(page).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
     });
   }
   if (page.service) {
@@ -306,7 +394,7 @@ function jsonLd(page, loc) {
       name: page.serviceName || page.title,
       serviceType: page.serviceType || 'Odhad ceny nemovitosti',
       provider: { '@id': `${base}/#organization` },
-      areaServed: loc ? { '@type': 'AdministrativeArea', name: loc.name } : undefined,
+      areaServed: loc ? { '@type': 'AdministrativeArea', name: loc.name } : cfg.locations.map((l) => ({ '@type': 'AdministrativeArea', name: l.name })),
       offers: page.paid ? undefined : { '@type': 'Offer', price: '0', priceCurrency: 'CZK' }
     });
   }
@@ -341,7 +429,15 @@ function parsePage(file) {
 }
 
 const pages = []; // pro sitemap
-function emit(meta, body, extraCtx = {}) {
+let shallow = true;
+try { shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() !== 'false'; } catch {}
+// Datum poslední změny zdrojové stránky z gitu; v mělkém klonu (Vercel) by bylo zavádějící, tak se nevypisuje.
+function lastmodOf(file) {
+  if (shallow || !file) return '';
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; }
+}
+let todoCount = 0;
+function emit(meta, body, extraCtx = {}, srcFile = '') {
   const urlPath = meta.path; // např. "/" nebo "/o-nas/"
   const page = {
     ...meta,
@@ -352,11 +448,13 @@ function emit(meta, body, extraCtx = {}) {
   };
   const ctx = { ver, site: cfg, brand: cfg.brand, company: cfg.company, hero: cfg.hero, about: cfg.about, team: cfg.team, form: cfg.form, page, ...extraCtx };
   const content = render(body, ctx);
-  const html = render(fs.readFileSync(path.join(SRC, 'layout.html'), 'utf8').replace('{{{content}}}', () => content), ctx);
+  let html = render(fs.readFileSync(path.join(SRC, 'layout.html'), 'utf8').replace('{{{content}}}', () => content), ctx);
+  todoCount += (html.match(/<!--\s*TODO/g) || []).length;
+  html = html.replace(/[ \t]*<!--\s*TODO[\s\S]*?-->\n?/g, '');
   const outFile = meta.file ? path.join(DIST, meta.file) : path.join(DIST, urlPath, 'index.html');
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, html);
-  if (!meta.noindex) pages.push({ loc: page.url, priority: meta.priority ?? 0.6 });
+  if (!meta.noindex) pages.push({ loc: page.url, priority: meta.priority ?? 0.6, lastmod: lastmodOf(srcFile) });
 }
 
 // ---------- build ----------
@@ -366,7 +464,7 @@ fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 
 for (const f of fs.readdirSync(path.join(SRC, 'pages'))) {
   const { meta, body } = parsePage(path.join(SRC, 'pages', f));
-  emit(meta, body);
+  emit(meta, body, {}, path.join('src', 'pages', f));
 }
 
 // stránky lokalit (lokální SEO) z jedné šablony
@@ -379,7 +477,7 @@ for (const f of fs.readdirSync(path.join(SRC, 'pages'))) {
     );
     m.path = `/odhad-nemovitosti-${loc.slug}/`;
     const areaList = `<ul class="areas">${loc.areas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`;
-    emit(m, body.replace('{{{areaList}}}', areaList), ctx);
+    emit(m, body.replace('{{{areaList}}}', areaList), ctx, path.join('src', 'templates', 'location.html'));
   }
 }
 
@@ -398,7 +496,7 @@ if (cfg.indexing) {
   fs.writeFileSync(
     path.join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-      .map((p) => `  <url><loc>${p.loc}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`)
+      .map((p) => `  <url><loc>${p.loc}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}<priority>${p.priority}</priority></url>`)
       .join('\n')}\n</urlset>\n`
   );
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
@@ -419,6 +517,7 @@ fs.writeFileSync(
 const todo = (read('site.config.json').match(/\[DOPLNIT\]/g) || []).length;
 if (todo) warnings.add(`V site.config.json zbývá ${todo}× [DOPLNIT]`);
 if (cfg.siteUrl.includes('example')) warnings.add('siteUrl je stále example – nastav skutečnou doménu');
+if (todoCount) warnings.add(`Ve zdrojích zbývá ${todoCount}× <!-- TODO --> (do výstupu se nedostávají)`);
 console.log(`OK: ${pages.length} indexovatelných stránek -> dist/`);
 for (const w of warnings) console.warn('⚠ ', w);
 

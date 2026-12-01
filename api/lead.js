@@ -46,11 +46,11 @@ export async function processLead({ body, headers = {}, env }) {
     const v = clean(body[f.name], f.type === 'textarea' ? 2000 : 300);
     if (f.required && !v) return r(400, { ok: false, error: `missing:${f.name}` });
     if (v && f.type === 'email' && !EMAIL_RE.test(v)) return r(400, { ok: false, error: `invalid:${f.name}` });
-    if (v && f.type === 'select' && !f.options.includes(v)) return r(400, { ok: false, error: `invalid:${f.name}` });
+    if (v && (f.type === 'select' || f.type === 'chips') && !f.options.includes(v)) return r(400, { ok: false, error: `invalid:${f.name}` });
     data[f.name] = v;
     if (v) labelled.push({ name: f.name, label: f.label, value: v });
   }
-  if (!data.email || !data.name) return r(500, { ok: false, error: 'config' }); // formulář musí mít pole name a email
+  if (!data.name || !data.phone) return r(500, { ok: false, error: 'config' }); // formulář musí mít pole name a phone (e-mail je volitelný)
 
   const meta = {
     receivedAt: new Date().toISOString(),
@@ -66,7 +66,7 @@ export async function processLead({ body, headers = {}, env }) {
     // odesílatel (Resend): MAIL_FROM, jinak odhad@<doména firemního e-mailu>
     const from = env.MAIL_FROM || `${cfg.brand} <odhad@${String(cfg.company.email).split('@')[1]}>`;
     const agentMail = agentEmail(ctx);
-    const clientMail = cfg.confirmClient ? clientEmail(ctx) : null; // potvrzení klientovi je zatím vypnuto (form.confirmClient)
+    const clientMail = cfg.confirmClient && data.email ? clientEmail(ctx) : null; // potvrzení klientovi je zatím vypnuto (form.confirmClient)
 
     // A) Make (nebo jiná automatizace): hlavní cesta, pokud je nastaven LEAD_WEBHOOK_URL.
     //    Make dostane hotové e-maily i všechna pole a jen je odešle ze schránky kanceláře.
@@ -77,8 +77,8 @@ export async function processLead({ body, headers = {}, env }) {
         serviceType: data.serviceType || '',
         data,
         fields: labelled.map(({ name, label, value }) => ({ name, label, value })),
-        agent: { to: agents, toText: agents.join(','), replyTo: data.email, ...agentMail },
-        client: clientMail ? { to: [data.email], toText: data.email, replyTo: agents[0], ...clientMail } : null
+        agent: { to: agents, toText: agents.join(','), replyTo: data.email || undefined, ...agentMail },
+        client: clientMail && data.email ? { to: [data.email], toText: data.email, replyTo: agents[0], ...clientMail } : null
       };
       const ok = await postWebhook(env.LEAD_WEBHOOK_URL, payload);
       if (ok) return r(200, { ok: true });
@@ -88,7 +88,7 @@ export async function processLead({ body, headers = {}, env }) {
     }
 
     // B) Resend: 1) lead pro makléře – nejdůležitější, jde první
-    await sendMail(env, { from, to: agents, replyTo: data.email, ...agentMail });
+    await sendMail(env, { from, to: agents, replyTo: data.email || undefined, ...agentMail });
     //    2) potvrzení klientovi – selhání neshodí požadavek (lead už je doručen)
     if (clientMail) {
       try { await sendMail(env, { from, to: [data.email], replyTo: agents[0], ...clientMail }); }

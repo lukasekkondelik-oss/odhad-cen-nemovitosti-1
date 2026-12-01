@@ -33,11 +33,11 @@ export function clientEmail({ data, labelled, site }) {
 
 // ---- E-MAIL MAKLÉŘCE (nový lead k provolání) ----
 export function agentEmail({ data, labelled, meta, site }) {
-  const subject = `🔔 Nový lead – ${data.serviceType || 'odhad'}: ${data.name}, ${data.phone || data.email}`;
+  const subject = `🔔 Nový lead – ${data.serviceType || 'odhad'}: ${data.name}, ${data.phone}`;
   const contact = [
     { label: 'Jméno', value: data.name },
     { label: 'Telefon', value: data.phone || '—' },
-    { label: 'E-mail', value: data.email }
+    { label: 'E-mail', value: data.email || '—' }
   ];
   const rest = labelled.filter((i) => !['name', 'phone', 'email'].includes(i.name));
   const tel = data.phone ? String(data.phone).replace(/[^\d+]/g, '') : '';

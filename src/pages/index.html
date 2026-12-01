@@ -1,7 +1,7 @@
 <!--meta {
   "path": "/",
   "file": "index.html",
-  "title": "Odhad ceny nemovitosti zdarma – Karlovy Vary",
+  "title": "Odhad ceny nemovitosti zdarma | ALFA ESTATE Karlovy Vary",
   "description": "Odhad ceny bytu, domu a pozemku zdarma od realitní kanceláře z Karlových Varů. Karlovarský kraj, Chomutov, Praha. Ozveme se do 24 hodin.",
   "priority": 1.0,
   "hero": true,
@@ -12,14 +12,10 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">{{brand.tagline}}</p>
+      <p class="eyebrow">{{hero.eyebrow}}</p>
       <h1>{{hero.title}}</h1>
       <p class="lead">{{hero.lead}}</p>
-      <ul class="ticks">
-        <li>Tržní odhad zdarma a bez závazků</li>
-        <li>Vychází ze skutečných prodejů v okolí</li>
-        <li>Osobní ozvání makléře do 24 hodin</li>
-      </ul>
+      <!-- TODO: do podtextu doplnit, z čeho odhad vychází (skutečné prodeje? katastr? vlastní databáze?), až to klient potvrdí -->
     </div>
     <div class="hero-form card" id="formular">
       <h2>{{form.title}}</h2>
@@ -33,21 +29,36 @@
 
 <section class="section" id="jak-to-funguje">
   <div class="container">
-    <h2>Jak odhad ceny nemovitosti probíhá</h2>
-    <p class="section-lead">Tři jednoduché kroky od poptávky po konkrétní cenu.</p>
-    <ol class="steps">{{@steps}}</ol>
+    <h2>{{site.stepsHome.title}}</h2>
+    <p class="section-lead">{{site.stepsHome.intro}}</p>
+    {{@timeline}}
+    <!-- TODO: čas přípravy odhadu (druhý krok) a „Co dostanete na konci" (ústní odhad / PDF / rozsah ceny) + anonymizovaná ukázka odhadu -->
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="sluzby">
   <div class="container">
-    <h2>Odhady a posudky nemovitostí</h2>
-    <div class="cards">{{@services}}</div>
-    {{@locationsHome}}
+    <h2>{{site.servicesHome.title}}</h2>
+    {{@services}}
+    <!-- TODO: orientační ceny placených služeb (od … Kč) a jméno znalce se zápisem v seznamu znalců -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {{@priceFactors}}
+  </div>
+</section>
+
+<section class="section alt" id="lokality">
+  <div class="container">
+    {{@locationTiles}}
+    <!-- TODO: fotografie lokalit (nyní tmavý přechod) a kdo/jak zajišťuje odhad v Praze a Středočeském kraji -->
   </div>
 </section>
 
 {{@aboutIntro}}
+<!-- TODO: skutečný citát od makléřů; 2–3 reference nebo příběhy se souhlasem klientů -->
 
 <section class="section alt" id="faq">
   <div class="container narrow">
@@ -58,8 +69,9 @@
 
 <section class="cta-band">
   <div class="container">
-    <h2>Připraveni zjistit cenu své nemovitosti?</h2>
-    <p>Zabere to pár minut a je to zdarma.</p>
+    <h2>Zjistěte, kolik vaše nemovitost stojí</h2>
+    <p>Tři minuty a zdarma.</p>
     <a class="btn btn-accent" href="#formular">{{hero.cta}}</a>
+    <p class="cta-rent"><a href="{{company.rentalSite}}" rel="noopener" target="_blank">Pronajímáte? Vložte nabídku zdarma na pronajemzapad.cz</a></p>
   </div>
 </section>

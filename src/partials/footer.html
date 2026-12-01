@@ -20,8 +20,12 @@
       {{@locationsBlock}}
     </div>
     <div>
-      <p class="footer-title">Hlavní web</p>
-      <p><a href="{{company.mainSite}}" rel="noopener" target="_blank">{{company.mainSiteLabel}}</a></p>
+      <p class="footer-title">Naše weby</p>
+      <ul class="sites">
+        <li><a href="/">Odhad nemovitostí ALFA</a><span>odhadnemovitostialfa.cz</span></li>
+        <li><a href="{{company.rentalSite}}" rel="noopener" target="_blank">{{company.rentalLabel}}</a><span>pronajemzapad.cz</span></li>
+        <li><a href="{{company.mainSite}}" rel="noopener" target="_blank">ALFA ESTATE</a><span>{{company.mainSiteLabel}}</span></li>
+      </ul>
       <p><a href="/o-nas/">O nás a náš tým</a><br><a href="/kontakt/">Kontakt</a></p>
       {{@social}}
     </div>

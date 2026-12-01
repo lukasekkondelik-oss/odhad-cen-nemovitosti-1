@@ -26,6 +26,17 @@ assert.equal((await call(good, env, { origin: 'https://x.cz', host: 'x.cz' })).s
 
 assert.equal((await call({ ...good, consent: false })).status, 400);
 assert.equal((await call({ ...good, email: 'zle' })).status, 400);
+sent.length = 0;
+{
+  const { email, ...bez } = good;
+  assert.equal((await call(bez)).status, 200, 'e-mail je nepovinný');
+  assert.equal(sent.length, 1, 'lead bez e-mailu se odešle makléři');
+  assert.ok(!sent[0].body.reply_to, 'bez e-mailu není reply_to');
+  sent.length = 0;
+}
+assert.equal((await call({ ...good, serviceType: 'Neexistuje' })).status, 400, 'chips: neplatná volba');
+assert.equal((await call({ ...good, phone: '' })).status, 400, 'telefon je povinný');
+
 assert.equal((await call({ ...good, propertyType: 'Hrad' })).status, 400);
 assert.equal((await call({ ...good, name: '' })).status, 400);
 assert.equal((await call({ ...good, serviceType: '' })).status, 400);
