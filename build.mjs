@@ -499,7 +499,19 @@ if (cfg.indexing) {
       .map((p) => `  <url><loc>${p.loc}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}<priority>${p.priority}</priority></url>`)
       .join('\n')}\n</urlset>\n`
   );
-  fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
+  // AI boty: vyhledávací/asistenční pouštíme (mohou web citovat s odkazem), ty, co sbírají obsah k trénování modelů, zakazujeme.
+  // Skupina s vlastním User-agent nedědí pravidla z "*", proto se /api/ (formulář) opakuje ve všech.
+  const aiSearch = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'DuckAssistBot', 'Applebot'];
+  const aiTrain = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent', 'cohere-ai'];
+  fs.writeFileSync(
+    path.join(DIST, 'robots.txt'),
+    [
+      'User-agent: *\nAllow: /\nDisallow: /api/',
+      `# AI vyhledávače a asistenti: povoleno\n${aiSearch.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /api/`,
+      `# Sběr obsahu pro trénování modelů: zakázáno\n${aiTrain.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /`,
+      `Sitemap: ${base}/sitemap.xml\n`
+    ].join('\n\n')
+  );
 } else {
   fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   warnings.add('indexing=false: web je SKRYTÝ před vyhledávači (před spuštěním přepni na true)');

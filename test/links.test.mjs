@@ -35,5 +35,12 @@ for (const f of files) {
     if (!/width=/.test(i) || !/height=/.test(i)) problems.push(`${name}: img bez rozměrů ${i.slice(0, 60)}`);
   }
 }
+const robots = fs.existsSync(path.join(DIST, 'robots.txt')) ? fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8') : '';
+if (robots.includes('Sitemap:')) {
+  for (const group of robots.split(/\n\n/)) {
+    if (/User-agent: (OAI-SearchBot|PerplexityBot|Claude-SearchBot)/.test(group) && !/Disallow: \/api\//.test(group)) problems.push('robots: AI vyhledávače nemají zakázané /api/');
+    if (/User-agent: (GPTBot|ClaudeBot|CCBot)/.test(group) && !/^Disallow: \/$/m.test(group)) problems.push('robots: trénovací boty nejsou zakázané');
+  }
+}
 assert.equal(problems.length, 0, '\n' + problems.join('\n'));
 console.log(`OK: kontrola webu (${files.length} stránek)`);
